@@ -1,5 +1,4 @@
--- drop_schema.sql
--- Drops all the views and tables (this deletes all the data too!)
+-- Drops all the views and tables and data
 -- so create_schema.sql can build everything again from scratch.
 -- Only run it if the tables already exist, otherwise you'll get errors.
 -- Order matters: views first, then the tables that have foreign keys,

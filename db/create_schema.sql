@@ -1,23 +1,18 @@
--- create_schema.sql
 -- Assembly Line Workstation & Unit Tracking DB (PostgreSQL)
 -- Nathan Jang, Shoei Nakayama
---
--- Makes all the tables, constraints, indexes and views.
--- If the tables are already there, run drop_schema.sql first.
--- After this, run initialize_data.sql to fill in the sample data.
+-- Makes all the tables
 
 
--- Products = the different models we build on the line
+-- Products are the different models we build on the line
 CREATE TABLE Products (
     ProductID   INT          PRIMARY KEY,
     ModelName   VARCHAR(100) NOT NULL UNIQUE,
     Description TEXT         NOT NULL
 );
 
--- Workstations on the floor. We use StationID as the order of the line
--- too, so station 1 is the first one a unit goes to.
--- The 'Rework' type is just the repair bench. Units only go there if they
--- fail somewhere, otherwise they skip it.
+-- Workstations used StationID as the order of the line
+-- The 'Rework' type means it needs to go back to a station it failed at 
+-- Units only go there if they fail somewhere otherwise they skip it
 CREATE TABLE Workstations (
     StationID           INT          PRIMARY KEY,
     StationName         VARCHAR(100) NOT NULL UNIQUE,
@@ -34,7 +29,7 @@ CREATE TABLE Operators (
         CHECK (Role IN ('Operator', 'Supervisor'))
 );
 
--- Units = each physical item being built.
+-- Units are each physical item being built.
 -- We point to the current station by name instead of ID (name is UNIQUE so
 -- this works). ON UPDATE CASCADE means if a station gets renamed, the units
 -- sitting there get the new name automatically.
@@ -51,12 +46,9 @@ CREATE TABLE Units (
 );
 
 -- One row every time a unit visits a station.
--- LogID is just an INT (we didn't cover SERIAL in class), so when we add
--- a new visit we use MAX(LogID) + 1.
 -- CheckOutTime and Minutes stay NULL while the unit is still at the station.
--- Minutes = how long it was there, filled in when it checks out.
--- If a unit gets deleted its history goes with it (ON DELETE CASCADE),
--- mostly so a supervisor can clean up a unit that was entered by mistake.
+-- Minutes = how long it was there
+-- If a unit gets deleted its history goes with it 
 CREATE TABLE StationTrackingLogs (
     LogID            INT         PRIMARY KEY,
     UnitID           VARCHAR(50) NOT NULL,
@@ -72,7 +64,7 @@ CREATE TABLE StationTrackingLogs (
     FOREIGN KEY (StationID)  REFERENCES Workstations(StationID),
     FOREIGN KEY (OperatorID) REFERENCES Operators(OperatorID),
     -- either the visit is still open (nothing filled in yet), or it's
-    -- closed and has a check-out time, minutes, and Passed/Failed
+    -- closed and has a check out time, minutes, and Passed/Failed
     CHECK (
         (CheckOutTime IS NULL AND Minutes IS NULL AND TransitionStatus = 'In Progress')
         OR
@@ -81,8 +73,7 @@ CREATE TABLE StationTrackingLogs (
     )
 );
 
--- Defects found during a visit. One visit can have more than one defect.
--- DefectID is a plain INT, same idea as LogID.
+-- Defects found during a visit
 CREATE TABLE Defects (
     DefectID   INT          PRIMARY KEY,
     LogID      INT          NOT NULL,
@@ -99,7 +90,7 @@ CREATE INDEX LogStationInd  ON StationTrackingLogs(StationID);
 CREATE INDEX DefectLogInd   ON Defects(LogID);
 
 
--- Views for the reports
+-- stuff for the report
 
 -- avg / min / max time spent at each station.
 -- LEFT JOIN so stations with no finished visits still show up (with 0 visits)
