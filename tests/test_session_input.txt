@@ -1,0 +1,45 @@
+1
+2
+Rework
+3
+U-002
+4
+8
+5
+U-021
+2
+5
+U-021
+2
+5
+U-022
+99
+5
+U-023
+abc
+5
+
+6
+U-021
+Wiring
+In Progress
+6
+U-021
+Nowhere
+In Progress
+6
+U-021
+Wiring
+Done
+6
+NOPE
+Wiring
+In Progress
+3
+U-021
+7
+U-021
+7
+U-021
+9
+0

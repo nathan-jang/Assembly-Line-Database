@@ -1,0 +1,198 @@
+Connected to the Assembly Line database.
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: unitid              modelname           currentstationname  overallstatus
+U-001               Model A             Shipping Dock       Completed
+U-002               Model B             Shipping Dock       Completed
+U-003               Model C             Shipping Dock       Completed
+U-004               Model D             Shipping Dock       Completed
+U-005               Model E             Shipping Dock       Completed
+U-006               Model F             Shipping Dock       Completed
+U-007               Model G             Shipping Dock       Completed
+U-008               Model H             Shipping Dock       Completed
+U-009               Model I             Palletizing         In Progress
+U-010               Model J             Final Inspection    In Progress
+U-011               Model K             Burn-In             In Progress
+U-012               Model L             Rework Bench        Rework
+U-013               Model M             Enclosure Fit       In Progress
+U-014               Model N             Rework Bench        Rework
+U-015               Model O             Firmware Flash      In Progress
+U-016               Model A             Wiring              In Progress
+U-017               Model B             Rework Bench        Rework
+U-018               Model C             Soldering           In Progress
+U-019               Model D             Assembly            In Progress
+U-020               Model E             Calibration         In Progress
+(20 rows)
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: Status (In Progress / Rework / Completed): unitid              currentstationname  overallstatus
+U-012               Rework Bench        Rework
+U-014               Rework Bench        Rework
+U-017               Rework Bench        Rework
+(3 rows)
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: Unit ID: logid               stationname         firstname           lastname            checkintime         minutes             transitionstatus
+15                  Assembly            John                Doe                 2026-11-02 07:45:00 22                  Passed
+16                  Soldering           Jane                Doe                 2026-11-02 08:12:00 40                  Passed
+17                  Wiring              Darren              Watkins             2026-11-02 09:01:00 21                  Passed
+18                  Firmware Flash      Hideo               Kojima              2026-11-02 09:31:00 11                  Passed
+19                  Testing 1           Jason               Duval               2026-11-02 09:45:00 18                  Passed
+20                  Calibration         Maria               Lopez               2026-11-02 10:11:00 18                  Passed
+21                  Enclosure Fit       James               Chen                2026-11-02 10:37:00 21                  Passed
+22                  Testing 2           Priya               Patel               2026-11-02 11:04:00 17                  Failed
+23                  Rework Bench        Emily               Carter              2026-11-02 11:32:00 39                  Passed
+24                  Testing 2           Priya               Patel               2026-11-02 12:22:00 29                  Passed
+25                  Burn-In             Daniel              Kim                 2026-11-02 13:00:00 80                  Passed
+26                  Labeling            Sarah               Nguyen              2026-11-02 14:28:00 9                   Passed
+27                  Final Inspection    Alex                Rivera              2026-11-02 14:42:00 20                  Passed
+28                  Packaging           John                Doe                 2026-11-02 15:14:00 10                  Passed
+29                  Palletizing         Jane                Doe                 2026-11-02 15:32:00 6                   Passed
+30                  Shipping Dock       Darren              Watkins             2026-11-02 15:45:00 6                   Passed
+(16 rows)
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: stationname         visits              avgminutes          minminutes          maxminutes
+Assembly            19                  26.3                18                  33
+Soldering           18                  28.9                22                  40
+Wiring              17                  27.6                21                  34
+Firmware Flash      16                  11.9                9                   16
+Testing 1           19                  22.1                16                  26
+Calibration         14                  15.1                11                  20
+Enclosure Fit       13                  18.7                14                  23
+Testing 2           15                  21.2                16                  29
+Burn-In             12                  62.5                46                  80
+Labeling            11                  8.5                 6                   10
+Final Inspection    12                  15.4                11                  20
+Packaging           9                   9.1                 7                   13
+Palletizing         8                   5.8                 4                   8
+Shipping Dock       8                   5.1                 3                   6
+Rework Bench        8                   37.5                26                  44
+(15 rows)
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: defectid            unitid              stationname         defecttype
+28                  U-012               Testing 2           Bluetooth pairing failure
+29                  U-014               Testing 1           Not powering on
+33                  U-017               Final Inspection    Misaligned enclosure
+34                  U-017               Final Inspection    Scratched unit
+(4 rows)
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: New unit ID (e.g. U-021): Product ID (1-15): 1 unit added at Assembly.
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: New unit ID (e.g. U-021): Product ID (1-15): Error: that ID already exists.
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: New unit ID (e.g. U-021): Product ID (1-15): Error: that product or station does not exist.
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: New unit ID (e.g. U-021): Product ID (1-15): Please enter a number.
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: New unit ID (e.g. U-021): Unit ID can't be empty.
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: Unit ID: New station name (e.g. Wiring): New status (In Progress / Rework / Completed): Unit updated.
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: Unit ID: New station name (e.g. Wiring): New status (In Progress / Rework / Completed): Error: that product or station does not exist.
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: Unit ID: New station name (e.g. Wiring): New status (In Progress / Rework / Completed): Error: that value is not allowed (check the status spelling).
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: Unit ID: New station name (e.g. Wiring): New status (In Progress / Rework / Completed): No unit with ID NOPE.
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: Unit ID: logid               stationname         firstname           lastname            checkintime         minutes             transitionstatus
+(0 rows)
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: Unit ID to delete: Unit deleted.
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: Unit ID to delete: No unit with ID U-021.
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: Unknown option.
+
+1) List all units            5) Add a unit
+2) Units with a status       6) Update a unit
+3) Station history of a unit 7) Delete a unit
+4) Average time per station  8) Open defects
+0) Exit
+Choose: Goodbye.
